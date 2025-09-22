@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brat Generator Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        canvas { border: 1px solid #ccc; margin: 20px 0; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Brat Generator Component Tests</h1>
+    
+    <div class="test-section">
+        <h2>Canvas Test</h2>
+        <canvas id="test-canvas" width="400" height="400"></canvas>
+        <div id="canvas-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>I18n Test</h2>
+        <div id="i18n-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>File Loading Test</h2>
+        <div id="file-result"></div>
+    </div>
+
+    <script src="js/canvas.js"></script>
+    <script src="js/i18n.js"></script>
+    
+    <script>
+        // Test CanvasRenderer
+        try {
+            const canvasTest = new CanvasRenderer('test-canvas');
+            canvasTest.updateSettings({
+                text: 'TEST',
+                fontSize: 60,
+                backgroundColor: '#D0FF00'
+            });
+            document.getElementById('canvas-result').innerHTML = '<span class="success">✓ CanvasRenderer loaded and working</span>';
+        } catch (error) {
+            document.getElementById('canvas-result').innerHTML = `<span class="error">✗ CanvasRenderer error: ${error.message}</span>`;
+        }
+        
+        // Test I18n
+        try {
+            // Wait a bit for i18n to initialize
+            setTimeout(() => {
+                const currentLang = i18n.getCurrentLanguage();
+                const title = i18n.get('title');
+                document.getElementById('i18n-result').innerHTML = `<span class="success">✓ I18n loaded - Language: ${currentLang}, Title: ${title}</span>`;
+            }, 100);
+        } catch (error) {
+            document.getElementById('i18n-result').innerHTML = `<span class="error">✗ I18n error: ${error.message}</span>`;
+        }
+        
+        // Test file loading
+        const files = ['js/canvas.js', 'js/i18n.js', 'js/app.js', 'css/styles.css', 'css/responsive.css'];
+        let loadedCount = 0;
+        
+        files.forEach(file => {
+            fetch(file)
+                .then(response => {
+                    if (response.ok) {
+                        loadedCount++;
+                        updateFileResult();
+                    }
+                })
+                .catch(() => {
+                    updateFileResult();
+                });
+        });
+        
+        function updateFileResult() {
+            if (loadedCount === files.length) {
+                document.getElementById('file-result').innerHTML = `<span class="success">✓ All ${files.length} files loaded successfully</span>`;
+            } else {
+                document.getElementById('file-result').innerHTML = `<span class="error">✗ Only ${loadedCount}/${files.length} files loaded</span>`;
+            }
+        }
+    </script>
+</body>
+</html>

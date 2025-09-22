@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Language Switching - Brat Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .warning { color: orange; font-weight: bold; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .test-link { display: block; padding: 1rem; background: #f0f0f0; text-decoration: none; color: #333; border-radius: 8px; text-align: center; transition: all 0.2s ease; }
+        .test-link:hover { background: #D0FF00; transform: translateY(-2px); }
+        .test-results { background: #f9f9f9; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+        .test-results h4 { margin-top: 0; }
+        .test-results ul { margin: 0.5rem 0; padding-left: 1.5rem; }
+        code { background: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Language Switching Test Suite</h1>
+    <p>Testing the new language switching system with root English default.</p>
+    
+    <div class="test-section">
+        <h2>🔗 Language Page Links</h2>
+        <p>Click to test each language version:</p>
+        <div class="test-grid">
+            <a href="/" class="test-link" target="_blank">🏠 Root Homepage (English)</a>
+            <a href="/lang/en/" class="test-link" target="_blank">🇺🇸 English (Sub-page)</a>
+            <a href="/lang/zh/" class="test-link" target="_blank">🇨🇳 Chinese</a>
+            <a href="/lang/es/" class="test-link" target="_blank">🇪🇸 Spanish</a>
+            <a href="/lang/fr/" class="test-link" target="_blank">🇫🇷 French</a>
+            <a href="/lang/de/" class="test-link" target="_blank">🇩🇪 German</a>
+            <a href="/lang/ja/" class="test-link" target="_blank">🇯🇵 Japanese</a>
+            <a href="/lang/ko/" class="test-link" target="_blank">🇰🇷 Korean</a>
+            <a href="select-language.html" class="test-link" target="_blank">🌍 Language Selection Page</a>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🧪 JavaScript Tests</h2>
+        <div id="js-tests"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📝 Test Scenarios</h2>
+        <div class="test-results">
+            <h4>Expected Behavior:</h4>
+            <ul>
+                <li><strong>Root Homepage (/):</strong> Should load English version by default</li>
+                <li><strong>Language Dropdown:</strong> Clicking non-English languages should redirect to /lang/[code]/</li>
+                <li><strong>"More Languages" Link:</strong> Should open select-language.html page</li>
+                <li><strong>Language Sub-pages:</strong> Each should display in its respective language</li>
+                <li><strong>Back Navigation:</strong> Should be able to return to English homepage</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔍 Current Status</h2>
+        <div id="status-check"></div>
+    </div>
+
+    <script>
+        // Test JavaScript modules
+        function runJSTests() {
+            const resultsDiv = document.getElementById('js-tests');
+            let html = '';
+            
+            // Test 1: Check if enhancedI18n exists
+            try {
+                if (typeof enhancedI18n !== 'undefined') {
+                    html += '<p class="success">✓ enhancedI18n module loaded</p>';
+                    
+                    // Test 2: Check language detection
+                    const detectedLang = enhancedI18n.detectLanguage();
+                    html += `<p class="${detectedLang === 'en' ? 'success' : 'warning'}">
+                        Detected language: <code>${detectedLang}</code> 
+                        ${detectedLang === 'en' ? '(Expected for root page)' : '(Unexpected for root page)'}
+                    </p>`;
+                    
+                    // Test 3: Check available languages
+                    const availableLangs = enhancedI18n.getAvailableLanguages();
+                    html += `<p class="success">✓ Available languages: ${availableLangs.join(', ')}</p>`;
+                    
+                } else {
+                    html += '<p class="error">✗ enhancedI18n not found (expected on test page)</p>';
+                }
+            } catch (error) {
+                html += `<p class="error">✗ Error testing i18n: ${error.message}</p>`;
+            }
+            
+            // Test 4: Check CanvasRenderer
+            try {
+                if (typeof CanvasRenderer !== 'undefined') {
+                    html += '<p class="success">✓ CanvasRenderer module available</p>';
+                } else {
+                    html += '<p class="warning">⚠ CanvasRenderer not found (expected on test page)</p>';
+                }
+            } catch (error) {
+                html += `<p class="error">✗ Error testing CanvasRenderer: ${error.message}</p>`;
+            }
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        // Check current page status
+        function checkStatus() {
+            const statusDiv = document.getElementById('status-check');
+            const currentPath = window.location.pathname;
+            
+            let status = `<p><strong>Current Path:</strong> <code>${currentPath}</code></p>`;
+            
+            if (currentPath === '/' || currentPath === '/index.html') {
+                status += '<p class="success">✓ You are on the root English homepage</p>';
+            } else {
+                status += `<p class="info">ℹ You are on: ${currentPath}</p>`;
+            }
+            
+            // Check if running on local server
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                status += '<p class="success">✓ Running on local server</p>';
+            } else {
+                status += `<p class="warning">⚠ Running on: ${window.location.hostname}</p>`;
+            }
+            
+            statusDiv.innerHTML = status;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            runJSTests();
+            checkStatus();
+        });
+    </script>
+</body>
+</html>

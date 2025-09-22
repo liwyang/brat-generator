@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Language - Brat Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #D0FF00;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #000;
+            padding: 2rem;
+        }
+        
+        .language-selection {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .language-card {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border: 3px solid transparent;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #000;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .language-card:hover {
+            background: #D0FF00;
+            border-color: #c0ef00;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        
+        .language-card .flag {
+            font-size: 2.5rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        
+        .language-card .info {
+            text-align: left;
+            flex: 1;
+        }
+        
+        .language-card .name {
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        
+        .language-card .native {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: #000;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .back-link:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .language-selection {
+                padding: 2rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .language-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .language-card {
+                padding: 1.2rem;
+            }
+            
+            .language-card .flag {
+                font-size: 2rem;
+            }
+            
+            .language-card .name {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selection">
+        <h1>🎨 Brat Generator</h1>
+        <p class="subtitle">Choose your preferred language to create amazing Brat-style designs!</p>
+        
+        <div class="language-grid">
+            <a href="/" class="language-card">
+                <span class="flag">🇺🇸</span>
+                <div class="info">
+                    <span class="name">English</span>
+                    <span class="native">English</span>
+                </div>
+            </a>
+            
+            <a href="/lang/zh/" class="language-card">
+                <span class="flag">🇨🇳</span>
+                <div class="info">
+                    <span class="name">中文</span>
+                    <span class="native">Chinese</span>
+                </div>
+            </a>
+            
+            <a href="/lang/es/" class="language-card">
+                <span class="flag">🇪🇸</span>
+                <div class="info">
+                    <span class="name">Español</span>
+                    <span class="native">Spanish</span>
+                </div>
+            </a>
+            
+            <a href="/lang/fr/" class="language-card">
+                <span class="flag">🇫🇷</span>
+                <div class="info">
+                    <span class="name">Français</span>
+                    <span class="native">French</span>
+                </div>
+            </a>
+            
+            <a href="/lang/de/" class="language-card">
+                <span class="flag">🇩🇪</span>
+                <div class="info">
+                    <span class="name">Deutsch</span>
+                    <span class="native">German</span>
+                </div>
+            </a>
+            
+            <a href="/lang/ja/" class="language-card">
+                <span class="flag">🇯🇵</span>
+                <div class="info">
+                    <span class="name">日本語</span>
+                    <span class="native">Japanese</span>
+                </div>
+            </a>
+            
+            <a href="/lang/ko/" class="language-card">
+                <span class="flag">🇰🇷</span>
+                <div class="info">
+                    <span class="name">한국어</span>
+                    <span class="native">Korean</span>
+                </div>
+            </a>
+        </div>
+        
+        <a href="/" class="back-link">← Back to Generator</a>
+    </div>
+</body>
+</html>
